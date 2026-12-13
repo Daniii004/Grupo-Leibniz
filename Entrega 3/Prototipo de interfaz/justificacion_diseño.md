@@ -97,7 +97,6 @@ De los 65 casos, 15 los ejecuta, del todo o en parte, el sistema, una tarea prog
 | Una factura pendiente de aprobación ya tenía número definitivo | Es «Borrador 318» hasta que se emite | FR18.2 |
 | Plazo de pago de 30 días y avisos cada 7 | Recordatorio el día 3, vencimiento el día 5 y avisos cada 3 días laborables | Especificación de la Entrega 1 |
 | La explicación de los roles ocupaba parte de la aplicación | Está en la barra del prototipo, separada del producto | El usuario final no la necesita |
-| «TurbineH» | «Turbine» | Es el nombre que usan todos nuestros documentos |
 
 ## 5. Incoherencias encontradas en nuestra documentación
 
