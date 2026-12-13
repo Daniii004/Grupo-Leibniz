@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Evaluación con usuarios · Turbine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;
+--tinta:#15181E;--tinta-2:#4A5160;--papel:#FFFFFF;--fondo-2:#F4F4F6;--linea:#D3D6DE;--campo:#6F7787;
+--azul:#1F35B5;--azul-osc:#16268A;--azul-claro:#E9ECFB;
+--verde:#0A6B3D;--verde-osc:#07502D;--verde-claro:#DDF3E6;
+--rojo:#B0231B;--rojo-osc:#861812;--rojo-claro:#FBE4E1;
+--ambar:#754A00;--ambar-claro:#FFEEC7;--foco:#FFD500;--r:6px}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--fondo-2);color:var(--tinta);font:16px/1.5 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif}
+h1,h2,h3,p,fieldset{margin:0;padding:0}fieldset{border:0}
+h1{font-size:32px;line-height:1.12}h2{font-size:21px;line-height:1.25}h3{font-size:17px}
+a{color:var(--azul);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;box-shadow:0 0 0 3px var(--foco);border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header{background:var(--azul);color:#fff;padding:22px clamp(16px,4vw,48px)}
+header p{color:#fff;max-width:70ch;margin-top:6px}
+nav.pasos{background:#fff;border-bottom:1px solid var(--linea);padding:8px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:6px 18px;position:sticky;top:0;z-index:5}
+nav.pasos a{padding:8px 0;min-height:24px;display:inline-block}
+main{max-width:920px;margin:0 auto;padding:24px 16px 80px;display:grid;gap:22px}
+section.caja{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:22px clamp(16px,3vw,28px);display:grid;gap:16px}
+.nota{color:var(--tinta-2);font-size:15px}
+.campo{display:grid;gap:4px}
+label,legend{font-weight:700}
+.campo .ayuda{font-weight:400;color:var(--tinta-2);font-size:15px}
+input[type=text],input[type=date],input[type=number],select,textarea{border:2px solid var(--campo);border-radius:var(--r);min-height:44px;padding:8px 10px;background:#fff;width:100%}
+textarea{min-height:80px;resize:vertical}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.op{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+.op label{font-weight:400;display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:var(--azul);margin:0}
+.btn{border:2px solid transparent;border-radius:var(--r);min-height:44px;padding:8px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pri{background:var(--azul);color:#fff}.pri:hover{background:var(--azul-osc)}
+.si{background:var(--verde);color:#fff}.si:hover{background:var(--verde-osc)}
+.no{background:var(--rojo);color:#fff}.no:hover{background:var(--rojo-osc)}
+.sec{background:#fff;color:var(--azul);border-color:var(--azul)}.sec:hover{background:var(--azul-claro)}
+.btn:disabled{background:var(--fondo-2);color:var(--tinta-2);border-color:var(--linea);cursor:not-allowed}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+blockquote{margin:0;border-left:4px solid var(--azul);background:var(--azul-claro);padding:12px 16px;border-radius:0 var(--r) var(--r) 0}
+blockquote p+p{margin-top:8px}
+dl.datos{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:8px 0 0}
+dl.datos dt{font-weight:700}dl.datos dd{margin:0}
+.reloj{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;min-width:5.5ch}
+.est{display:inline-flex;align-items:center;gap:6px;font-weight:700;border-radius:99px;padding:2px 12px;font-size:15px}
+.est.ok{background:var(--verde-claro);color:var(--verde-osc)}
+.est.mal{background:var(--rojo-claro);color:var(--rojo-osc)}
+.est.pen{background:var(--ambar-claro);color:var(--ambar)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--tinta-2)}
+.meta b{color:var(--tinta)}
+.preg{border-top:1px solid var(--linea);padding-top:14px}
+.preg legend{display:block;margin-bottom:6px}
+.escala{display:grid;grid-template-columns:auto repeat(5,minmax(44px,auto)) auto;align-items:center;gap:4px 6px;font-size:15px;color:var(--tinta-2)}
+.escala label{flex-direction:column;justify-content:center;gap:2px;min-height:56px;min-width:44px;font-weight:700;color:var(--tinta);display:flex;align-items:center;border-radius:var(--r)}
+.escala label:hover{background:var(--azul-claro)}
+@media (max-width:600px){.escala{grid-template-columns:repeat(5,1fr)}.escala .ext{grid-column:span 5}.escala .ext:last-child{text-align:right}}
+.errores{border:2px solid var(--rojo);border-radius:var(--r);padding:14px 16px;background:var(--rojo-claro)}
+.errores ul{margin:6px 0 0;padding-left:20px}
+.res{font-size:40px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--linea);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:var(--fondo-2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tabla{overflow-x:auto}
+.aviso{border-left:4px solid var(--ambar);background:var(--ambar-claro);padding:10px 14px;border-radius:0 var(--r) var(--r) 0}
+#estado{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:var(--r);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#estado.ver{opacity:1}
+@media print{nav.pasos,.noimp,#estado{display:none!important}body{background:#fff}section.caja{border:0;padding:0;break-inside:avoid-page}header{background:#fff;color:var(--tinta);padding:0}header p{color:var(--tinta)}}
+@media (prefers-reduced-motion:reduce){#estado{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Evaluación con usuarios del prototipo de Turbine</h1>
+  <p>Cuatro tareas cronometradas y el cuestionario SUS. Lo rellena quien evalúa; el cuestionario SUS lo contesta la persona participante. Unos 25 minutos.</p>
+</header>
+<nav class="pasos" aria-label="Partes de la evaluación">
+  <a href="#preparar">1. Preparar</a>
+  <a href="#sesion">2. Datos de la sesión</a>
+  <a href="#tareas">3. Tareas</a>
+  <a href="#sus">4. Cuestionario SUS</a>
+  <a href="#guardar">5. Guardar</a>
+  <a href="#resumen">6. Resumen del grupo</a>
+</nav>
+<main>
+
+<section class="caja" id="preparar" aria-labelledby="t-prep">
+  <h2 id="t-prep">1. Antes de empezar</h2>
+  <ol style="margin:0;padding-left:22px;display:grid;gap:6px">
+    <li>Abre el <a href="prototipo_turbine.html" target="_blank" rel="noopener">prototipo HTML</a> en otra pestaña, a pantalla completa.</li>
+    <li><b>Recarga esa pestaña antes de cada tarea</b>: así los datos vuelven a estar como al principio.</li>
+    <li>Cambia el rol en la barra negra de arriba al que indica cada tarea. La barra no forma parte de la aplicación: que la persona participante no la use.</li>
+    <li>Explica a la persona que se evalúa la aplicación, no a ella. Pídele que diga en voz alta lo que piensa mientras trabaja.</li>
+    <li>Lee el texto de cada tarea tal cual. Pulsa «Empezar» cuando termines de leerlo y «Parar» cuando la persona diga que ha terminado o se rinda.</li>
+    <li>No ayudes salvo que se quede bloqueada más de 30 segundos. Si ayudas, anótalo en el resultado.</li>
+  </ol>
+  <p class="nota">Lo que escribes aquí se guarda solo en este navegador. Al terminar, descarga el archivo de resultados y súbelo al grupo para que Víctor calcule la media.</p>
+</section>
+
+<section class="caja" id="sesion" aria-labelledby="t-ses">
+  <h2 id="t-ses">2. Datos de la sesión</h2>
+  <div class="g2">
+    <div class="campo">
+      <label for="participante">Código de la persona participante</label>
+      <span class="ayuda" id="ay-part">Sin nombre: usa P1 a P6, una por persona del grupo.</span>
+      <select id="participante" aria-describedby="ay-part">
+        <option value="">Elige un código</option>
+        <option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="evaluador">Quién evalúa</label>
+      <select id="evaluador">
+        <option value="">Elige un nombre</option>
+        <option>Daniel</option><option>Javier</option><option>Víctor</option><option>Óscar</option><option>Juan Manuel</option><option>Miguel</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="fecha">Fecha</label>
+      <input type="date" id="fecha">
+    </div>
+    <div class="campo">
+      <label for="dispositivo">Dispositivo</label>
+      <select id="dispositivo">
+        <option>Ordenador con ratón</option><option>Portátil con panel táctil</option><option>Tableta</option><option>Móvil</option>
+      </select>
+    </div>
+  </div>
+  <fieldset>
+    <legend>¿Conoce el trabajo administrativo de facturación y cobros?</legend>
+    <p class="nota">RNF-14 pide medir con alguien que conozca el proceso pero no la aplicación.</p>
+    <div class="op">
+      <label><input type="radio" name="perfil" value="Sí, trabaja o ha trabajado en ello"> Sí, trabaja o ha trabajado en ello</label>
+      <label><input type="radio" name="perfil" value="Algo, lo conoce por estudios"> Algo, lo conoce por estudios</label>
+      <label><input type="radio" name="perfil" value="No"> No</label>
+    </div>
+  </fieldset>
+  <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400">
+    <input type="checkbox" id="consentimiento" style="margin-top:2px">
+    <span>La persona sabe que participar es voluntario, que puede parar cuando quiera y que solo se guardan los tiempos, las notas y sus respuestas, sin su nombre.</span>
+  </label>
+</section>
+
+<section class="caja" id="tareas" aria-labelledby="t-tar">
+  <h2 id="t-tar">3. Tareas</h2>
+  <p class="nota">Los objetivos salen de RN-03, RNF-01 y RNF-14. Las tareas se hacen en este orden.</p>
+  <div id="lista-tareas" style="display:grid;gap:22px"></div>
+</section>
+
+<section class="caja" id="sus" aria-labelledby="t-sus">
+  <h2 id="t-sus">4. Cuestionario SUS</h2>
+  <p>Pasa el dispositivo a la persona participante. Dile: <q>Marca cuánto estás de acuerdo con cada frase. «El sistema» es la aplicación que acabas de usar. Contesta rápido, lo primero que pienses. Si no sabes qué decir, marca el 3.</q></p>
+  <p class="nota">Escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo). Hay que contestar las diez.</p>
+  <div id="errores-sus" class="errores" hidden tabindex="-1"></div>
+  <div id="lista-sus"></div>
+  <div class="campo">
+    <label for="comentarios">Comentarios de la persona participante <span class="ayuda">(opcional)</span></label>
+    <textarea id="comentarios"></textarea>
+  </div>
+  <div class="fila noimp">
+    <button type="button" class="btn pri" id="calcular">Calcular la puntuación</button>
+  </div>
+  <div id="resultado-sus" aria-live="polite"></div>
+</section>
+
+<section class="caja" id="guardar" aria-labelledby="t-gua">
+  <h2 id="t-gua">5. Guardar los resultados</h2>
+  <p>Descarga el archivo y súbelo a la carpeta del grupo. Víctor junta los seis en el apartado siguiente.</p>
+  <div id="errores-guardar" class="errores" hidden tabindex="-1"></div>
+  <div class="fila noimp">
+    <button type="button" class="btn si" id="descargar">Descargar los resultados</button>
+    <button type="button" class="btn sec" id="imprimir">Imprimir o guardar en PDF</button>
+    <button type="button" class="btn no" id="nueva">Empezar otra sesión</button>
+  </div>
+  <p class="nota">«Empezar otra sesión» borra lo escrito en este navegador. Descarga antes los resultados.</p>
+</section>
+
+<section class="caja noimp" id="resumen" aria-labelledby="t-res">
+  <h2 id="t-res">6. Resumen del grupo</h2>
+  <p>Elige a la vez los archivos de resultados de todas las sesiones. No se envían a ningún sitio: se leen en este navegador.</p>
+  <div class="campo">
+    <label for="archivos">Archivos de resultados (.json)</label>
+    <input type="file" id="archivos" accept=".json,application/json" multiple>
+  </div>
+  <div id="salida-resumen" aria-live="polite"></div>
+</section>
+</main>
+<div id="estado" role="status"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const CLAVE='turbine-evaluacion-sus';
+
+/* ---------- Tareas: texto para leer, rol y objetivo ---------- */
+const TAREAS=[
+ {id:1,titulo:'Dar de alta un cliente y crear su suscripción',rol:'Administrador',inicio:'Mi día (P03)',
+  texto:['Trabajas en el departamento de administración de Turbine. Hoy ha firmado un cliente nuevo y te toca dejarlo listo para facturarle.',
+         'Dalo de alta con los datos de la tarjeta y después crea su suscripción mensual. Empieza el 1 de enero de 2027. Dime cuándo has terminado.'],
+  datos:[['Nombre comercial','Mareas Ingeniería'],['Razón social','Mareas Ingeniería SL'],['NIF','B39778124'],['Domicilio fiscal','Calle Castilla 31, 39009 Santander'],['Sector','Industria'],['Facturación anual','800.000 €']],
+  objetivo:'El alta del cliente en menos de 1 minuto (RNF-01) y todo con ayuda mínima (RNF-14).',
+  parcial:'Alta del cliente terminada',limite:60,limiteDe:'parcial',req:'RNF-01, RNF-14'},
+ {id:2,titulo:'Crear una factura puntual y emitirla',rol:'Usuario / Lector',inicio:'Mi día (P03)',
+  texto:['Aerotec Norte ha pedido una jornada de formación para su equipo y hay que cobrársela aparte de su cuota.',
+         'Haz una factura a Aerotec Norte por una jornada de formación y emítela. Dime cuándo has terminado.'],
+  objetivo:'En menos de 1 minuto (RNF-01).',limite:60,limiteDe:'total',req:'RNF-01'},
+ {id:3,titulo:'Encontrar una factura',rol:'Usuario / Lector',inicio:'Mi día (P03)',
+  texto:['Un cliente ha llamado preguntando por su factura F-2026-0131.','Ábrela y dime en qué estado está.'],
+  objetivo:'En pocos segundos (RNF-14). El requisito no da una cifra: anota el tiempo y valora en las notas.',limite:null,req:'RNF-14'},
+ {id:4,titulo:'Conciliar un cobro sin referencia',rol:'Usuario / Lector',inicio:'Mi día (P03)',
+  texto:['Ayer llegó al banco un ingreso de 713,90 € sin ninguna referencia.','Averigua qué factura paga y déjalo conciliado. Dime cuándo has terminado.'],
+  objetivo:'En menos de 1 minuto (RN-03).',limite:60,limiteDe:'total',req:'RN-03'}
+];
+const RESULTADOS=['Sin ayuda','Con ayuda mínima','Con mucha ayuda','No la terminó'];
+
+/* ---------- Las diez frases del SUS (Brooke, 1996) ---------- */
+const SUS=[
+ 'Creo que me gustaría usar este sistema con frecuencia.',
+ 'Encontré el sistema innecesariamente complejo.',
+ 'Pensé que el sistema era fácil de usar.',
+ 'Creo que necesitaría la ayuda de una persona técnica para poder usar este sistema.',
+ 'Encontré que las distintas funciones del sistema estaban bien integradas.',
+ 'Pensé que había demasiada incoherencia en el sistema.',
+ 'Imagino que la mayoría de la gente aprendería a usar este sistema muy rápido.',
+ 'Encontré el sistema muy engorroso de usar.',
+ 'Me sentí con mucha confianza al usar el sistema.',
+ 'Necesité aprender muchas cosas antes de poder manejarme con el sistema.'
+];
+
+/* ---------- Estado ---------- */
+const nuevoEstado=()=>({v:1,participante:'',evaluador:'',fecha:new Date().toISOString().slice(0,10),dispositivo:'Ordenador con ratón',perfil:'',consentimiento:false,
+  tareas:TAREAS.map(t=>({id:t.id,ms:0,msParcial:null,resultado:'',errores:'',notas:''})),sus:Array(10).fill(null),comentarios:''});
+let E;
+try{E=JSON.parse(localStorage.getItem(CLAVE))||nuevoEstado()}catch(e){E=nuevoEstado()}
+const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(E))}catch(e){}};
+const avisa=t=>{const s=$('estado');s.textContent=t;s.classList.add('ver');clearTimeout(avisa.t);avisa.t=setTimeout(()=>s.classList.remove('ver'),3500)};
+
+const fmt=ms=>{if(ms==null)return '—';const s=ms/1000,m=Math.floor(s/60);return `${String(m).padStart(2,'0')}:${(s-m*60).toFixed(1).padStart(4,'0')}`.replace('.',',')};
+const fmtLargo=ms=>{const s=Math.round(ms/100)/10;return `${String(s).replace('.',',')} segundos`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Pintar tareas ---------- */
+const cumple=(t,r)=>{if(t.limite==null)return null;const ms=t.limiteDe==='parcial'?r.msParcial:r.ms;if(!ms)return null;
+  let ok=ms<t.limite*1000;if(t.id===1&&r.resultado)ok=ok&&(r.resultado==='Sin ayuda'||r.resultado==='Con ayuda mínima');
+  if(r.resultado==='No la terminó')ok=false;return ok};
+const etiqueta=ok=>ok==null?'<span class="est pen">● Sin medir</span>':ok?'<span class="est ok">✓ Cumple el objetivo</span>':'<span class="est mal">✕ No cumple el objetivo</span>';
+
+function pintaTareas(){
+  $('lista-tareas').innerHTML=TAREAS.map((t,i)=>{const r=E.tareas[i];return `
+  <article aria-labelledby="tt${t.id}" style="display:grid;gap:12px;border-top:${i?'1px solid var(--linea)':'0'};padding-top:${i?'20px':'0'}">
+    <h3 id="tt${t.id}">Tarea ${t.id}. ${t.titulo}</h3>
+    <div class="meta"><span>Rol en la barra: <b>${t.rol}</b></span><span>Empieza en: <b>${t.inicio}</b></span><span>Comprueba: <b>${t.req}</b></span></div>
+    <blockquote><span class="sr">Texto para leer: </span>${t.texto.map(p=>`<p>${p}</p>`).join('')}
+      ${t.datos?`<p><b>Tarjeta para la persona participante</b></p><dl class="datos">${t.datos.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>`:''}</blockquote>
+    <p><b>Objetivo:</b> ${t.objetivo}</p>
+    <div class="fila" role="group" aria-label="Cronómetro de la tarea ${t.id}">
+      <span class="reloj" id="reloj${t.id}" aria-hidden="true">${fmt(r.ms)}</span>
+      <button type="button" class="btn pri" data-acc="empezar" data-t="${i}">Empezar</button>
+      ${t.parcial?`<button type="button" class="btn sec" data-acc="parcial" data-t="${i}" disabled>${t.parcial}</button>`:''}
+      <button type="button" class="btn si" data-acc="parar" data-t="${i}" disabled>Parar</button>
+      <button type="button" class="btn sec" data-acc="reiniciar" data-t="${i}">Volver a cero</button>
+    </div>
+    <p id="medida${t.id}" aria-live="polite">${medida(t,r)}</p>
+    <fieldset>
+      <legend>Resultado</legend>
+      <div class="op">${RESULTADOS.map(x=>`<label><input type="radio" name="res${t.id}" value="${x}" data-t="${i}" data-campo="resultado" ${r.resultado===x?'checked':''}> ${x}</label>`).join('')}</div>
+    </fieldset>
+    <div class="g2">
+      <div class="campo"><label for="err${t.id}">Errores o caminos equivocados</label>
+        <input type="number" min="0" id="err${t.id}" data-t="${i}" data-campo="errores" value="${esc(r.errores)}" inputmode="numeric"></div>
+    </div>
+    <div class="campo"><label for="not${t.id}">Notas <span class="ayuda">(dónde dudó, qué dijo, qué problema de Nielsen ves)</span></label>
+      <textarea id="not${t.id}" data-t="${i}" data-campo="notas">${esc(r.notas)}</textarea></div>
+  </article>`}).join('');
+}
+function medida(t,r){
+  if(!r.ms)return '<span class="nota">Aún sin medir.</span>';
+  let s=`Tiempo total: <b>${fmtLargo(r.ms)}</b>.`;
+  if(t.parcial)s+=` ${t.parcial}: <b>${r.msParcial!=null?fmtLargo(r.msParcial):'sin marcar'}</b>.`;
+  return s+' '+etiqueta(cumple(t,r));
+}
+const repinta=i=>{const t=TAREAS[i],r=E.tareas[i];$('reloj'+t.id).textContent=fmt(r.ms);$('medida'+t.id).innerHTML=medida(t,r)};
+
+/* ---------- Cronómetro ---------- */
+let activo=null; // {i, desde, tick}
+function boton(i,acc){return document.querySelector(`[data-acc="${acc}"][data-t="${i}"]`)}
+function estadoBotones(){
+  TAREAS.forEach((t,i)=>{const corre=activo&&activo.i===i;
+    boton(i,'empezar').disabled=!!activo;
+    boton(i,'parar').disabled=!corre;
+    boton(i,'reiniciar').disabled=!!activo;
+    const p=boton(i,'parcial');if(p)p.disabled=!corre||E.tareas[i].msParcial!=null;});
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-acc]');if(!b)return;
+  const i=+b.dataset.t,t=TAREAS[i],r=E.tareas[i],acc=b.dataset.acc;
+  if(acc==='empezar'){
+    if(r.ms&&!confirm(`La tarea ${t.id} ya tiene un tiempo. ¿Medir de nuevo y borrar el anterior?`))return;
+    r.ms=0;r.msParcial=null;const desde=performance.now();
+    activo={i,desde,tick:setInterval(()=>{$('reloj'+t.id).textContent=fmt(performance.now()-desde)},100)};
+    estadoBotones();boton(i,'parar').focus();avisa(`Cronómetro de la tarea ${t.id} en marcha.`);
+  }else if(acc==='parcial'&&activo){
+    r.msParcial=performance.now()-activo.desde;guarda();estadoBotones();boton(i,'parar').focus();avisa(`${t.parcial}: ${fmtLargo(r.msParcial)}.`);
+  }else if(acc==='parar'&&activo){
+    r.ms=performance.now()-activo.desde;clearInterval(activo.tick);activo=null;guarda();estadoBotones();repinta(i);boton(i,'empezar').focus();
+    avisa(`Tarea ${t.id} parada en ${fmtLargo(r.ms)}.`);
+  }else if(acc==='reiniciar'){
+    if(r.ms&&!confirm(`¿Borrar el tiempo de la tarea ${t.id}?`))return;
+    r.ms=0;r.msParcial=null;guarda();repinta(i);avisa(`Tiempo de la tarea ${t.id} borrado.`);
+  }
+});
+window.addEventListener('beforeunload',e=>{if(activo){e.preventDefault();e.returnValue=''}});
+
+/* ---------- SUS ---------- */
+function pintaSUS(){
+  $('lista-sus').innerHTML=SUS.map((f,i)=>`
+  <fieldset class="preg" id="q${i+1}">
+    <legend>${i+1}. ${f}</legend>
+    <div class="escala">
+      <span class="ext" aria-hidden="true">Totalmente en desacuerdo</span>
+      ${[1,2,3,4,5].map(v=>`<label><input type="radio" name="sus${i}" value="${v}" data-sus="${i}" ${E.sus[i]===v?'checked':''}><span>${v}<span class="sr">${v===1?', totalmente en desacuerdo':v===5?', totalmente de acuerdo':''}</span></span></label>`).join('')}
+      <span class="ext" aria-hidden="true">Totalmente de acuerdo</span>
+    </div>
+  </fieldset>`).join('');
+}
+/* Impares: respuesta − 1. Pares: 5 − respuesta. Suma × 2,5. */
+const puntuaSUS=a=>a.some(x=>x==null)?null:a.reduce((s,x,i)=>s+(i%2===0?x-1:5-x),0)*2.5;
+/* Referencia de Sauro y Lewis: 68 es la media de cientos de estudios. */
+const valora=p=>p>=80.3?'por encima del 90 % de los sistemas estudiados (nota A)':p>=68?'por encima de la media de 68':p>=51?'por debajo de la media de 68':'muy por debajo de la media de 68';
+const n1=x=>x.toLocaleString('es-ES',{maximumFractionDigits:1});
+
+$('calcular').addEventListener('click',()=>{
+  const falta=E.sus.map((x,i)=>x==null?i:null).filter(x=>x!=null),box=$('errores-sus');
+  if(falta.length){
+    box.innerHTML=`<h3>Faltan ${falta.length===1?'una frase':falta.length+' frases'} por contestar</h3><ul>${falta.map(i=>`<li><a href="#q${i+1}">Frase ${i+1}: marca un valor del 1 al 5</a></li>`).join('')}</ul>`;
+    box.hidden=false;box.focus();$('resultado-sus').innerHTML='';return;
+  }
+  box.hidden=true;const p=puntuaSUS(E.sus);
+  $('resultado-sus').innerHTML=`<p class="res">${n1(p)} <span style="font-size:21px">sobre 100</span></p><p>Está ${valora(p)}. Una sola respuesta no dice mucho: lo que cuenta es la media del grupo.</p>`;
+});
+
+/* ---------- Campos que se guardan solos ---------- */
+const CAMPOS=['participante','evaluador','fecha','dispositivo','comentarios'];
+function cargaCampos(){
+  CAMPOS.forEach(k=>$(k).value=E[k]||'');
+  $('consentimiento').checked=!!E.consentimiento;
+  document.querySelectorAll('[name=perfil]').forEach(r=>r.checked=r.value===E.perfil);
+}
+document.addEventListener('input',ev=>{
+  const el=ev.target;
+  if(CAMPOS.includes(el.id))E[el.id]=el.value;
+  else if(el.id==='consentimiento')E.consentimiento=el.checked;
+  else if(el.name==='perfil')E.perfil=el.value;
+  else if(el.dataset.sus!=null)E.sus[+el.dataset.sus]=+el.value;
+  else if(el.dataset.campo){const i=+el.dataset.t;E.tareas[i][el.dataset.campo]=el.value;if(el.dataset.campo==='resultado')repinta(i)}
+  else return;
+  guarda();
+});
+
+/* ---------- Descargar, imprimir, nueva sesión ---------- */
+$('descargar').addEventListener('click',()=>{
+  const f=[],box=$('errores-guardar');
+  if(!E.participante)f.push(['participante','Elige el código de la persona participante']);
+  if(!E.evaluador)f.push(['evaluador','Elige quién evalúa']);
+  if(!E.consentimiento)f.push(['consentimiento','Marca que la persona ha dado su consentimiento']);
+  E.tareas.forEach((r,i)=>{if(!r.ms)f.push([`tt${i+1}`,`Mide el tiempo de la tarea ${i+1}`]);else if(!r.resultado)f.push([`tt${i+1}`,`Marca el resultado de la tarea ${i+1}`])});
+  if(puntuaSUS(E.sus)==null)f.push(['q1','Contesta las diez frases del SUS']);
+  if(f.length){box.innerHTML=`<h3>Falta completar ${f.length===1?'un dato':f.length+' datos'}</h3><ul>${f.map(x=>`<li><a href="#${x[0]}">${x[1]}</a></li>`).join('')}</ul>`;box.hidden=false;box.focus();return}
+  box.hidden=true;
+  const datos={...E,puntuacionSUS:puntuaSUS(E.sus),descargado:new Date().toISOString()};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(datos,null,2)],{type:'application/json'}));
+  a.download=`sus_${E.participante}_${E.fecha||'sin-fecha'}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  avisa('Resultados descargados.');
+});
+$('imprimir').addEventListener('click',()=>print());
+$('nueva').addEventListener('click',()=>{
+  if(activo)return avisa('Para antes el cronómetro.');
+  if(!confirm('Se borrará todo lo escrito en esta sesión. ¿Has descargado los resultados?'))return;
+  E=nuevoEstado();guarda();inicia();$('errores-sus').hidden=$('errores-guardar').hidden=true;$('resultado-sus').innerHTML='';
+  location.hash='sesion';$('participante').focus();avisa('Sesión nueva preparada.');
+});
+
+/* ---------- Resumen del grupo ---------- */
+const media=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const desv=a=>{if(a.length<2)return null;const m=media(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+$('archivos').addEventListener('change',async ev=>{
+  const out=$('salida-resumen'),ses=[],malos=[];
+  for(const f of ev.target.files){
+    try{const d=JSON.parse(await f.text());if(!Array.isArray(d.sus)||d.sus.length!==10||!Array.isArray(d.tareas))throw 0;d.archivo=f.name;d.puntuacionSUS=puntuaSUS(d.sus);ses.push(d)}
+    catch(e){malos.push(f.name)}
+  }
+  if(!ses.length){out.innerHTML=`<div class="errores">Ningún archivo válido. Elige los .json que descarga el apartado 5.</div>`;return}
+  const dup=ses.map(s=>s.participante).filter((p,i,a)=>p&&a.indexOf(p)!==i);
+  const ps=ses.map(s=>s.puntuacionSUS).filter(x=>x!=null),m=media(ps),d=desv(ps);
+  const filasSUS=ses.map(s=>`<tr><td>${esc(s.participante||'—')}</td><td>${esc(s.evaluador||'—')}</td><td>${esc(s.perfil||'—')}</td><td class="n">${s.puntuacionSUS==null?'Incompleto':n1(s.puntuacionSUS)}</td></tr>`).join('');
+  const filasT=TAREAS.map((t,i)=>{
+    const rs=ses.map(s=>s.tareas[i]).filter(r=>r&&r.ms),ms=rs.map(r=>(t.limiteDe==='parcial'?r.msParcial:r.ms)).filter(x=>x),
+      ok=rs.map(r=>cumple(t,r)).filter(x=>x!=null),tot=rs.map(r=>r.ms),
+      sinAyuda=rs.filter(r=>r.resultado==='Sin ayuda'||r.resultado==='Con ayuda mínima').length,noTerm=rs.filter(r=>r.resultado==='No la terminó').length;
+    return `<tr><th scope="row">${t.id}. ${t.titulo}</th><td class="n">${rs.length}</td><td class="n">${tot.length?fmtLargo(media(tot)):'—'}</td>
+      <td class="n">${t.parcial?(ms.length?fmtLargo(media(ms)):'—'):'—'}</td>
+      <td class="n">${sinAyuda} de ${rs.length}${noTerm?` (${noTerm} sin terminar)`:''}</td>
+      <td>${t.limite==null?'Sin cifra: ver notas':ok.length?`${ok.filter(Boolean).length} de ${ok.length} cumplen`:'—'}</td></tr>`}).join('');
+  out.innerHTML=`
+    ${malos.length?`<div class="errores">No se han podido leer: ${malos.map(esc).join(', ')}.</div>`:''}
+    ${dup.length?`<div class="errores">Hay códigos repetidos (${[...new Set(dup)].map(esc).join(', ')}). Revisa que no se haya subido dos veces la misma sesión.</div>`:''}
+    <h3>Puntuación SUS media</h3>
+    <p class="res">${m==null?'—':n1(m)} <span style="font-size:21px">sobre 100</span></p>
+    <p>${ps.length} ${ps.length===1?'respuesta':'respuestas'}${d!=null?`, desviación típica ${n1(d)}, de ${n1(Math.min(...ps))} a ${n1(Math.max(...ps))}`:''}. ${m==null?'':`Está ${valora(m)}.`}</p>
+    <p class="aviso"><b>Resultado orientativo.</b> Con ${ps.length} ${ps.length===1?'persona':'personas'} la media puede variar mucho con una sola respuesta, y las personas participantes no son usuarias reales de Turbine. Sirve para detectar problemas, no para afirmar que el diseño es usable.</p>
+    <div class="tabla"><table><caption class="sr">Puntuación de cada sesión</caption>
+      <thead><tr><th>Participante</th><th>Evaluó</th><th>Conoce el proceso</th><th class="n">SUS</th></tr></thead><tbody>${filasSUS}</tbody></table></div>
+    <h3>Tareas</h3>
+    <div class="tabla"><table><caption class="sr">Tiempos y resultados por tarea</caption>
+      <thead><tr><th>Tarea</th><th class="n">Sesiones</th><th class="n">Tiempo medio</th><th class="n">Alta del cliente, media</th><th class="n">Sin ayuda o con ayuda mínima</th><th>Objetivo</th></tr></thead><tbody>${filasT}</tbody></table></div>
+    <div class="fila"><button type="button" class="btn sec" id="copiar-md">Copiar el resumen en Markdown</button></div>`;
+  $('copiar-md').addEventListener('click',async()=>{
+    const md=[`## Resultados de la evaluación con usuarios`,'',
+      `Puntuación SUS media: **${m==null?'—':n1(m)} sobre 100**, con ${ps.length} respuestas${d!=null?` (desviación típica ${n1(d)}, de ${n1(Math.min(...ps))} a ${n1(Math.max(...ps))})`:''}. ${m==null?'':`Está ${valora(m)}.`}`,'',
+      `El resultado es orientativo: con ${ps.length} personas una sola respuesta mueve mucho la media, y no son usuarias reales de Turbine.`,'',
+      '| Participante | Conoce el proceso | SUS |','|---|---|---|',
+      ...ses.map(s=>`| ${s.participante||'—'} | ${s.perfil||'—'} | ${s.puntuacionSUS==null?'Incompleto':n1(s.puntuacionSUS)} |`),'',
+      '| Tarea | Sesiones | Tiempo medio | Sin ayuda o con ayuda mínima | Objetivo |','|---|---|---|---|---|',
+      ...TAREAS.map((t,i)=>{const rs=ses.map(s=>s.tareas[i]).filter(r=>r&&r.ms),ok=rs.map(r=>cumple(t,r)).filter(x=>x!=null),
+        tm=rs.length?fmtLargo(media(rs.map(r=>r.ms))):'—',pm=t.parcial?rs.map(r=>r.msParcial).filter(x=>x):[];
+        return `| ${t.id}. ${t.titulo} | ${rs.length} | ${tm}${pm.length?` (alta del cliente: ${fmtLargo(media(pm))})`:''} | ${rs.filter(r=>r.resultado==='Sin ayuda'||r.resultado==='Con ayuda mínima').length} de ${rs.length} | ${t.limite==null?'Sin cifra en RNF-14':`${ok.filter(Boolean).length} de ${ok.length} cumplen (${t.req})`} |`})].join('\n');
+    try{await navigator.clipboard.writeText(md);avisa('Resumen copiado.')}catch(e){avisa('No se ha podido copiar. Selecciona el texto de las tablas a mano.')}
+  });
+});
+
+function inicia(){pintaTareas();pintaSUS();cargaCampos();estadoBotones();TAREAS.forEach((t,i)=>repinta(i))}
+inicia();
+</script>
+</body>
+</html>
