@@ -10,7 +10,7 @@ Este documento recoge el calendario, el reparto y las reglas comunes.
 - **Las otras 20 pantallas como captura** del prototipo HTML, marcadas como captura. Así los 65 casos de uso están en el archivo.
 - **Cuatro recorridos** que se pueden probar haciendo clic.
 
-El diseño no cambia: está en [prototipo_turbine.html](prototipo_turbine.html) y se justifica en [justificacion_diseño.md](justificacion_diseño.md). En la carpeta [capturas](capturas/) hay 63 imágenes con las 38 pantallas y los estados que hay que dibujar. Se colocan de fondo en Penpot y se dibuja encima. Los iconos, en SVG, están en [iconos](iconos/).
+El diseño no cambia: está en [prototipo_turbineh.html](prototipo_turbineh.html) y se justifica en [justificacion_diseño.md](justificacion_diseño.md). En la carpeta [capturas](capturas/) hay 63 imágenes con las 38 pantallas y los estados que hay que dibujar. Se colocan de fondo en Penpot y se dibuja encima. Los iconos, en SVG, están en [iconos](iconos/).
 
 ## 1. Calendario
 

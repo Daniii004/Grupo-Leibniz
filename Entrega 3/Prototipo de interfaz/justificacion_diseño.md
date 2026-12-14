@@ -1,6 +1,6 @@
 # Justificación del diseño de la interfaz
 
-El prototipo ([prototipo_turbine.html](prototipo_turbine.html)) sigue **WCAG 2.2 nivel AA** como norma principal y los **siete principios de Nielsen y Norman** como criterio de interacción. Tiene 38 pantallas y en ellas aparecen los 65 casos de uso de la Entrega 1.
+El prototipo ([prototipo_turbineh.html](prototipo_turbineh.html)) sigue **WCAG 2.2 nivel AA** como norma principal y los **siete principios de Nielsen y Norman** como criterio de interacción. Tiene 38 pantallas y en ellas aparecen los 65 casos de uso de la Entrega 1.
 
 Es un prototipo visual: los datos son ficticios, no se guarda nada y no se envía ningún correo. Se abre con doble clic en el navegador. La barra negra de arriba no forma parte de la aplicación y sirve para:
 
