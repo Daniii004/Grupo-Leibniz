@@ -101,8 +101,8 @@ Lo común es la llamada (0,5), el control 2 (0,5), la revisión cruzada (1) y la
 | | P08 Nuevo cliente | 1 | Error por NIF repetido | CU-201 |
 | | P09 Ficha de cliente, como administrador | 1,5 | Pestaña de contactos. Las otras tres, como captura | CU-202 a 206, 209 |
 | | P12 Reparto de cartera | 1 | Diálogo de confirmar el traspaso | CU-106 a 109 |
-| **Juan Manuel** | P13 Suscripciones, como administrador | 1,5 | Diálogo de dar de baja | CU-302 a 305 |
-| | P14 Nueva suscripción, como administrador | 1,5 | | CU-301, 404 |
+| **Juan Manuel** | P13 Suscripciones, como administrador | 1,5 | Diálogo de dar de baja. Suscripción pendiente de activación, con su diálogo de activar | CU-301 a 305 |
+| | P14 Nueva suscripción, como administrador | 1,5 | Cliente ya activo: la suscripción nace activa | CU-301, 404 |
 | | P15 Revisión anual de tarifas | 1 | Dato introducido que cambia de rango | CU-307, 308, 309 |
 | **Daniel** | P03 Mi día | 1 | Versión de administrador | CU-701, 109, 307 |
 | | P24 Aprobaciones, como administrador | 1,5 | Diálogo de rechazar | CU-405, 406, 309, 505 |
@@ -203,8 +203,8 @@ Es la lista completa de cada pantalla. No se dibujan todos: en Penpot entran los
 | P10 Unir clientes duplicados | Dos suscripciones activas; confirmación |
 | P11 Importar clientes | Archivo no válido; filas con NIF repetido; informe final |
 | P12 Reparto de cartera | Transferir con resumen; ceder con fechas no válidas; cliente sin responsable |
-| P13 Suscripciones | Diálogos de modificar, pausar, reanudar y dar de baja; baja con facturas pendientes; intento de cambiar la tarifa |
-| P14 Nueva suscripción | Inicio a mitad de mes con prorrateo; fecha futura; faltan datos fiscales; promoción |
+| P13 Suscripciones | Diálogos de modificar, pausar, reanudar, activar y dar de baja; suscripción pendiente de activación que se activa antes de la fecha prevista; baja con facturas pendientes; intento de cambiar la tarifa |
+| P14 Nueva suscripción | Inicio a mitad de mes con prorrateo; fecha futura; fecha futura con el cliente ya activo; faltan datos fiscales; promoción |
 | P15 Revisión anual de tarifas | Dato no disponible; el rango no cambia; propuesta pendiente; aprobación bloqueada por ser quien puso el dato |
 | P16 Tarifas por rangos | Rangos que se solapan; versión anterior |
 | P17 Catálogo de conceptos | Falta un dato obligatorio |
