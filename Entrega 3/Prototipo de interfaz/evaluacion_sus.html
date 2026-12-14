@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Evaluación con usuarios · Turbine</title>
+<title>Evaluación con usuarios · TurbineH</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header>
-  <h1>Evaluación con usuarios del prototipo de Turbine</h1>
+  <h1>Evaluación con usuarios del prototipo de TurbineH</h1>
   <p>Cuatro tareas cronometradas y el cuestionario SUS. Lo rellena quien evalúa; el cuestionario SUS lo contesta la persona participante. Unos 25 minutos.</p>
 </header>
 <nav class="pasos" aria-label="Partes de la evaluación">
@@ -204,7 +204,7 @@ const CLAVE='turbine-evaluacion-sus';
 /* ---------- Tareas: texto para leer, rol y objetivo ---------- */
 const TAREAS=[
  {id:1,titulo:'Dar de alta un cliente y crear su suscripción',rol:'Administrador',inicio:'Mi día (P03)',
-  texto:['Trabajas en el departamento de administración de Turbine. Hoy ha firmado un cliente nuevo y te toca dejarlo listo para facturarle.',
+  texto:['Trabajas en el departamento de administración de TurbineH. Hoy ha firmado un cliente nuevo y te toca dejarlo listo para facturarle.',
          'Dalo de alta con los datos de la tarjeta y después crea su suscripción mensual. Empieza el 1 de enero de 2027. Dime cuándo has terminado.'],
   datos:[['Nombre comercial','Mareas Ingeniería'],['Razón social','Mareas Ingeniería SL'],['NIF','B39778124'],['Domicilio fiscal','Calle Castilla 31, 39009 Santander'],['Sector','Industria'],['Facturación anual','800.000 €']],
   objetivo:'El alta del cliente en menos de 1 minuto (RNF-01) y todo con ayuda mínima (RNF-14).',
@@ -416,7 +416,7 @@ $('archivos').addEventListener('change',async ev=>{
     <h3>Puntuación SUS media</h3>
     <p class="res">${m==null?'—':n1(m)} <span style="font-size:21px">sobre 100</span></p>
     <p>${ps.length} ${ps.length===1?'respuesta':'respuestas'}${d!=null?`, desviación típica ${n1(d)}, de ${n1(Math.min(...ps))} a ${n1(Math.max(...ps))}`:''}. ${m==null?'':`Está ${valora(m)}.`}</p>
-    <p class="aviso"><b>Resultado orientativo.</b> Con ${ps.length} ${ps.length===1?'persona':'personas'} la media puede variar mucho con una sola respuesta, y las personas participantes no son usuarias reales de Turbine. Sirve para detectar problemas, no para afirmar que el diseño es usable.</p>
+    <p class="aviso"><b>Resultado orientativo.</b> Con ${ps.length} ${ps.length===1?'persona':'personas'} la media puede variar mucho con una sola respuesta, y las personas participantes no son usuarias reales de TurbineH. Sirve para detectar problemas, no para afirmar que el diseño es usable.</p>
     <div class="tabla"><table><caption class="sr">Puntuación de cada sesión</caption>
       <thead><tr><th>Participante</th><th>Evaluó</th><th>Conoce el proceso</th><th class="n">SUS</th></tr></thead><tbody>${filasSUS}</tbody></table></div>
     <h3>Tareas</h3>
@@ -426,7 +426,7 @@ $('archivos').addEventListener('change',async ev=>{
   $('copiar-md').addEventListener('click',async()=>{
     const md=[`## Resultados de la evaluación con usuarios`,'',
       `Puntuación SUS media: **${m==null?'—':n1(m)} sobre 100**, con ${ps.length} respuestas${d!=null?` (desviación típica ${n1(d)}, de ${n1(Math.min(...ps))} a ${n1(Math.max(...ps))})`:''}. ${m==null?'':`Está ${valora(m)}.`}`,'',
-      `El resultado es orientativo: con ${ps.length} personas una sola respuesta mueve mucho la media, y no son usuarias reales de Turbine.`,'',
+      `El resultado es orientativo: con ${ps.length} personas una sola respuesta mueve mucho la media, y no son usuarias reales de TurbineH.`,'',
       '| Participante | Conoce el proceso | SUS |','|---|---|---|',
       ...ses.map(s=>`| ${s.participante||'—'} | ${s.perfil||'—'} | ${s.puntuacionSUS==null?'Incompleto':n1(s.puntuacionSUS)} |`),'',
       '| Tarea | Sesiones | Tiempo medio | Sin ayuda o con ayuda mínima | Objetivo |','|---|---|---|---|---|',

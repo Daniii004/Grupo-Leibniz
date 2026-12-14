@@ -125,10 +125,10 @@ En la revisión cruzada, cada persona comprueba las pantallas de otra con la lis
 
 ## 3. Cómo trabajamos en Penpot
 
-Un equipo llamado «Turbine» en [design.penpot.app](https://design.penpot.app) con dos archivos. El plan gratuito admite [hasta 8 miembros](https://penpot.app/pricing).
+Un equipo llamado «TurbineH» en [design.penpot.app](https://design.penpot.app) con dos archivos. El plan gratuito admite [hasta 8 miembros](https://penpot.app/pricing).
 
-- **«Turbine · Librería»**: se publica como librería compartida. Solo la modifican Javier y Óscar; los demás piden los cambios con un comentario.
-- **«Turbine · Prototipo»**: 00 Portada, 01 Pantallas y 02 Evaluación. Todas las pantallas y capturas van en la página 01, porque Penpot [no enlaza tableros de páginas distintas](https://community.penpot.app/t/navigate-to-board-on-another-page-prototyping/10076).
+- **«TurbineH · Librería»**: se publica como librería compartida. Solo la modifican Javier y Óscar; los demás piden los cambios con un comentario.
+- **«TurbineH · Prototipo»**: 00 Portada, 01 Pantallas y 02 Evaluación. Todas las pantallas y capturas van en la página 01, porque Penpot [no enlaza tableros de páginas distintas](https://community.penpot.app/t/navigate-to-board-on-another-page-prototyping/10076).
 
 **Nombres de los tableros**, siempre con esta forma: `P22 · Factura`, `P22 · Diálogo disputa` y `P16 · Tarifas por rangos · Captura`.
 
@@ -224,7 +224,7 @@ Es la lista completa de cada pantalla. No se dibujan todos: en Penpot entran los
 | P31 Panel financiero | Filtro sin datos; detalle de una métrica; configurar objetivos |
 | P32 Informes | Periodo sin datos; destinatario sin permiso; paquete generado |
 | P33 Usuarios | Correo fuera del dominio; cuenta ya existente; desactivar a alguien con clientes; único superadministrador |
-| P34 Datos de Turbine | Campo no válido; guardado |
+| P34 Datos de TurbineH | Campo no válido; guardado |
 | P35 Parámetros globales | Valor no válido; consecuencias antes de confirmar |
 | P36 Estado del sistema | Proceso en curso; proceso completado con errores |
 | P37 API de deudas | Credenciales no válidas (401); límite superado (429) |
