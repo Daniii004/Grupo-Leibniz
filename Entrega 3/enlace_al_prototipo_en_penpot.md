@@ -6,7 +6,7 @@
 
 Puedes consultar las vistas, la librería de componentes compartidos y los flujos interactivos directamente en Penpot a través del siguiente enlace:
 
-- **[Abrir prototipo de TurbineH Finanzas en Penpot](https://design.penpot.app/?screen=workspace&team-id=b0f0dfde-066d-80eb-8009-1674a0bf5882&project-id=50300f4a-74fd-8190-8009-166371da0966&file-id=50300f4a-74fd-8190-8009-16762f606aff&page-id=50300f4a-74fd-8190-8009-16762f606b00)**
+- **[Abrir prototipo de TurbineH Finanzas en Penpot](https://design.penpot.app/?screen=auth-verify-token&token=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIn0.TnLWQNHmSmwtD-KuQzLgPbitCncnrE1XLumOgJxXdN4Z7zh6gsJO_A.SX-KU75hhWis9K43.wVP-T7DK5HMrsp4bSRtsWUs1ykO0SvTOlMnqf0ZJiJVY85_HanaQG1z3EA_FPjfLVIkVmZC6UYpu_vAc5K4kaINiSBtivoAZGl0oCQi1HcH7OzZVLCbEDqCFP8bd_ZKCPthYudnCLq5Xiiqbghm2TOzthuuZ7hbwhmKrKbUHN8QERQcYrTNoO_xRcQSrMC-6HYjDd3LPB6xRn_ENN9ZjGd894TpehayWoCBAKHtFN7mV90M9h3HY3FS2u4_1-Bh7dnzchDvUEv2oR3OK3nifDLeXS3XbRQSn55gOkMTF00dBckdIZMjoCYNaNkw1KkhruEj2AtHv2Pc6g52WakC3nkQY7Rb928Nf9EVTcp9qjTpZq9bdz-rd16y5sVo5fu1404FwIfd7F7EYHiA9xhplyg.PrKj-9sFlahsgunmpBEQRg)**
 
 ---
 
